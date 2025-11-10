@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AudioBook Auto - EPUB to Speech</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 AudioBook Auto</h1>
+            <p>Just-in-time EPUB narration with OpenAI TTS</p>
+            <button id="library-btn" class="secondary-btn">📖 My Library</button>
+        </header>
+
+        <!-- Library View -->
+        <div id="library-section" class="section hidden">
+            <h2>My Library</h2>
+            <div id="library-list"></div>
+            <button id="add-new-book-btn" class="primary-btn">+ Add New Book</button>
+        </div>
+
+        <!-- Step 1: File Upload -->
+        <div id="upload-section" class="section active">
+            <h2>1. Upload EPUB</h2>
+            <input type="file" id="epub-input" accept=".epub" />
+            <div id="upload-status"></div>
+        </div>
+
+        <!-- Step 2: Chapter Selection -->
+        <div id="selection-section" class="section hidden">
+            <h2>2. Select Starting Point</h2>
+            <p>Choose where to begin narration:</p>
+            <div id="chapter-list"></div>
+            <button id="start-narration-btn" class="primary-btn">Start Narration</button>
+        </div>
+
+        <!-- Step 3: Playback Mode -->
+        <div id="playback-section" class="section hidden">
+            <h2>3. Playback</h2>
+            
+            <!-- TTS Settings in Playback -->
+            <div class="playback-tts-settings">
+                <label for="playback-tts-provider">TTS Provider:</label>
+                <select id="playback-tts-provider">
+                    <option value="openai">OpenAI TTS-1</option>
+                    <option value="google">Google Chirp 3 HD</option>
+                    <option value="gemini-flash">Gemini 2.5 Flash TTS</option>
+                    <option value="gemini-pro">Gemini 2.5 Pro TTS</option>
+                </select>
+                
+                <div id="playback-google-voice-section" class="hidden">
+                    <label for="playback-google-voice">Voice:</label>
+                    <select id="playback-google-voice">
+                        <option value="en-US-Chirp3-HD-Enceladus">Enceladus</option>
+                    </select>
+                </div>
+                
+                <button id="apply-tts-change-btn" class="secondary-btn">Apply TTS Change</button>
+            </div>
+            
+            <!-- Playback Controls -->
+            <div class="controls">
+                <button id="play-pause-btn" class="control-btn">▶️ Play</button>
+                <button id="prev-btn" class="control-btn">⏮️ Previous</button>
+                <button id="next-btn" class="control-btn">⏭️ Next</button>
+                <button id="stop-btn" class="control-btn">⏹️ Stop</button>
+            </div>
+
+            <!-- Progress -->
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+                <span id="time-display">0:00 / 0:00</span>
+            </div>
+
+            <!-- Chunk Display -->
+            <div id="chunk-container">
+                <div id="current-chunk" class="chunk current">
+                    <div class="chunk-label">🔊 Currently Playing</div>
+                    <div class="chunk-text"></div>
+                </div>
+                <div id="generating-chunk" class="chunk generating">
+                    <div class="chunk-label">⚙️ Generating...</div>
+                    <div class="chunk-text"></div>
+                </div>
+                <div id="waiting-chunk" class="chunk waiting">
+                    <div class="chunk-label">⏳ Up Next</div>
+                    <div class="chunk-text"></div>
+                </div>
+            </div>
+
+            <!-- Full Text Display -->
+            <div id="text-display">
+                <h3>Full Text</h3>
+                <div id="full-text"></div>
+            </div>
+        </div>
+
+        <!-- API Key Input -->
+        <div class="api-key-section">
+            <h3>TTS Provider</h3>
+            <label for="tts-provider">Choose your TTS provider:</label>
+            <select id="tts-provider">
+                <option value="openai">OpenAI TTS-1</option>
+                <option value="google">Google Chirp 3 HD</option>
+                <option value="gemini-flash">Gemini 2.5 Flash TTS</option>
+                <option value="gemini-pro">Gemini 2.5 Pro TTS</option>
+            </select>
+
+            <div id="openai-section" class="tts-config">
+                <label for="api-key">OpenAI API Key:</label>
+                <input type="password" id="api-key" placeholder="sk-..." />
+                <small>Cost: $15/1M characters. Your key is stored locally.</small>
+            </div>
+
+            <div id="google-section" class="tts-config hidden">
+                <label for="google-api-key">Google Cloud API Key:</label>
+                <input type="password" id="google-api-key" placeholder="AIza..." />
+                
+                <div class="voice-selection">
+                    <label for="google-voice">Voice:</label>
+                    <div class="voice-controls">
+                        <select id="google-voice">
+                            <option value="en-US-Chirp3-HD-Enceladus">Enceladus (Default)</option>
+                        </select>
+                        <button id="fetch-voices-btn" class="secondary-btn">Load Voices</button>
+                    </div>
+                    <span id="voice-fetch-status" class="status-text"></span>
+                </div>
+                
+                <small>Cost: ~$16/1M characters for Chirp, varies for Gemini. Your key is stored locally.</small>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
